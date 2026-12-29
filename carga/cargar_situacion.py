@@ -67,7 +67,7 @@ def main():
     n = ops - ped; print('OP sin datos de pedido: %d (P.O. en el Excel: %d); ruta y minutos quedan en blanco' % (len(n), len(n & set(po))))
     print('Sumas:', {c: round(sum(x[c] or 0 for x in filas), 2) for c in ('requeridas', 'req_prod', 'girado', 'cortado', 'habilitadas', 'confeccionadas', 'encajadas', 'despachadas')})
     if '--enviar' in sys.argv:
-        r = pedir('sync_carga_archivo?select=id', {'tabla': 'situacion_pcp', 'archivo': ruta.replace('\\', '/').split('/')[-1], 'usuario': 'ctalepcio', 'filas': {'filas': filas, 'xfty': xf, 'po': {o: po[o] for o in n if o in po}}})
+        r = pedir('sync_carga_archivo?select=id', {'tabla': 'situacion_pcp', 'archivo': ruta.replace('\\', '/').split('/')[-1], 'usuario': 'ctalepcio', 'filas': [{'filas': filas, 'xfty': xf, 'po': {o: po[o] for o in n if o in po}}]})
         print('En espera, id', r[0]['id'])
 
 
