@@ -34,6 +34,10 @@ Son dos pantallas separadas (desde el 23/10/2026, en la rama `dashboard-y-regist
 ## Registro libre para pruebas (23/10/2026, So02)
 - Mientras la herramienta no es la oficial, `registro.html` guarda sin usuario ni lista de permiso (decisión de Christian: lo conectado al sistema será confidencial y por usuario). Interruptor: `sop_parametros.registro_libre` (1 libre, 0 vuelve la regla de `sop_registran`). Sin usuario, lo guardado queda firmado "prueba (sin usuario)". Rodrigo en supervisión sigue sin guardar. Respaldo de las funciones originales: `respaldo_sop_funciones_20261023`. En SQL Server NO se replica: allí se exige usuario (anotar en el paquete para Sistemas).
 
+## Carga del Excel «Situación Actual» (29/12/2026, registro So06; entra en «actualiza reportes»)
+- `carga/cargar_situacion.py` lee el `PEDIDOS SITUACION ACTUAL dd-mm.xlsm` más reciente de `\\serverfs\mejoras\PCP\SITUACION ACTUAL` y lo compara con la base; con `--enviar` lo deja en `sync_carga_archivo` y Claude aplica `sop_cargar_situacion(id)`: reemplaza `sop_situacion`, pone al día las XFTY con historial y agrega a `sop_pedido` las OP nuevas solo con su P.O. (sin ruta ni minutos: salen como «Directo» y con minutos en cero hasta tener el reporte Situación de Pedido Global). No toca las fechas de despacho escritas en la herramienta.
+- Última carga: 29-12 (570 filas, 257 OP; 78 OP sin ruta ni minutos). Cambio de estilo lee de aquí la fecha de despacho (`cest_despacho_`).
+
 ## Quién la usa
 PCP (Analista de Planeamiento, vtineo). Absorbe a `despachos-pcp`, que queda como reserva sin cambios.
 
